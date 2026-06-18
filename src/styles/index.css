@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #12231f;
+  background: #f6f2ea;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.math-park-page {
+  position: relative;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, rgba(248, 251, 255, 0.58), rgba(246, 251, 247, 0.52)),
+    url("/assets/math-park-background.png"),
+    linear-gradient(180deg, #f8fbff 0%, #f7fbf7 72%, #d9f7e8 72%, #d9f7e8 91%, #8dcc9d 91%);
+  background-attachment: fixed, fixed, scroll;
+  background-position: center top, center center, center;
+  background-repeat: no-repeat;
+  background-size: cover, cover, cover;
+}
+
+.math-park-page::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: 130px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(248, 214, 138, 0.65) 0 22px, transparent 22px 96px) 34px 34px / 112px 76px repeat-x,
+    radial-gradient(circle, rgba(121, 198, 107, 0.82) 0 16px, transparent 17px) 14px 12px / 112px 76px repeat-x;
+  opacity: 0.62;
+}
+
+.math-park-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.game-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
